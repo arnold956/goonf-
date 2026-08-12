@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deriv Trading Dashboard</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#0d1117;color:#fff}
+    button{font:inherit;cursor:pointer}
+    .layout{display:flex;min-height:100vh}
+    .sidebar{width:245px;background:#151a22;border-right:1px solid #29303b;padding:22px 14px;display:flex;flex-direction:column}
+    .brand{font-size:25px;font-weight:700;padding:8px 12px 28px}
+    .brand span{color:#ff444f}
+    .nav{display:flex;flex-direction:column;gap:6px}
+    .nav button,.bottom button{border:0;background:transparent;color:#aeb5c2;text-align:left;padding:13px 14px;border-radius:8px}
+    .nav button:hover,.bottom button:hover{background:#232934;color:#fff}
+    .nav button.active{background:#ff444f;color:#fff}
+    .bottom{margin-top:auto}
+    .main{flex:1;padding:30px;max-width:1500px;margin:auto;width:100%}
+    .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
+    h1{margin:0 0 7px;font-size:30px}
+    .muted{color:#8f98a8}
+    .connect{border:0;background:#ff444f;color:#fff;padding:12px 20px;border-radius:8px;font-weight:700}
+    .connect:hover{background:#e93b46}
+    .account{background:#171d26;border:1px solid #29313d;border-radius:12px;padding:22px;display:flex;justify-content:space-between;align-items:center;margin-bottom:32px}
+    .account small{display:block;color:#8f98a8;margin-bottom:8px}
+    .balance{font-size:30px;font-weight:700}
+    .status{color:#aeb5c2}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#777;margin-right:7px}
+    .section h2{margin:0 0 5px}.section p{margin:0 0 20px;color:#8f98a8}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:#171d26;border:1px solid #29313d;border-radius:12px;overflow:hidden;transition:.2s}
+    .card:hover{transform:translateY(-3px);border-color:#4c5666}
+    .visual{height:145px;display:flex;align-items:center;justify-content:center;font-size:58px}
+    .orange{background:#eea51a}.purple{background:#7152d6}.blue{background:#168bd9}.green{background:#22b889}.red{background:#e85e43}.teal{background:#287f91}
+    .content{padding:18px}.content h3{margin:0 0 8px}.content p{min-height:42px;color:#9da5b3;line-height:1.45}
+    .open{width:100%;border:0;background:#252c37;color:#fff;padding:11px;border-radius:7px}.open:hover{background:#343c49}
+    .notice{margin-top:22px;padding:14px 16px;background:#171d26;border:1px solid #29313d;border-radius:9px;color:#9da5b3;font-size:13px;line-height:1.5}
+    @media(max-width:900px){.sidebar{width:190px}.grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:650px){.sidebar{display:none}.main{padding:18px}.top{flex-direction:column;align-items:flex-start;gap:15px}.grid{grid-template-columns:1fr}.account{gap:15px;align-items:flex-start;flex-direction:column}}
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand"><span>◆</span> Deriv</div>
+      <nav class="nav">
+        <button class="active" onclick="showMessage('Dashboard')">🏠 Dashboard</button>
+        <button onclick="showMessage('Over / Under')">📊 Over / Under</button>
+        <button onclick="showMessage('Accumulators')">📈 Accumulators</button>
+        <button onclick="showMessage('Manual Trader')">💹 Manual Trader</button>
+        <button onclick="showMessage('Digits')">🔢 Digits</button>
+        <button onclick="showMessage('Rise / Fall')">📈 Rise / Fall</button>
+        <button onclick="showMessage('Higher / Lower')">⬆️ Higher / Lower</button>
+        <button onclick="showMessage('Bot')">🤖 Bot</button>
+        <button onclick="showMessage('Trade History')">📋 Trade History</button>
+      </nav>
+      <div class="bottom">
+        <button onclick="showMessage('Settings')">⚙️ Settings</button>
+        <button onclick="showMessage('Help')">❓ Help</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="top">
+        <div>
+          <h1>Trading Dashboard</h1>
+          <div class="muted">Over / Under, Accumulators, Manual Trader and more — all in one place.</div>
+        </div>
+        <button class="connect" onclick="connectDeriv()">Connect Deriv</button>
+      </header>
+
+      <section class="account">
+        <div>
+          <small>Account Balance</small>
+          <div class="balance" id="balance">$0.00</div>
+        </div>
+        <div class="status"><span class="dot" id="dot"></span><span id="status">Not connected</span></div>
+      </section>
+
+      <section class="section">
+        <h2>Trading Apps</h2>
+        <p>Select a trading tool to get started.</p>
+
+        <div class="grid">
+          <article class="card">
+            <div class="visual orange">📊</div>
+            <div class="content"><h3>Over / Under</h3><p>Trade Over and Under contracts from one trading interface.</p><button class="open" onclick="openApp('Over / Under')">Open Over / Under →</button></div>
+          </article>
+          <article class="card">
+            <div class="visual purple">📈</div>
+            <div class="content"><h3>Accumulators</h3><p>Trade Accumulators with a chosen growth rate.</p><button class="open" onclick="openApp('Accumulators')">Open Accumulators →</button></div>
+          </article>
+          <article class="card">
+            <div class="visual blue">💹</div>
+            <div class="content"><h3>Manual Trader</h3><p>Choose your market and contract settings and place trades manually.</p><button class="open" onclick="openApp('Manual Trader')">Open Manual Trader →</button></div>
+          </article>
+          <article class="card">
+            <div class="visual green">🔢</div>
+            <div class="content"><h3>Digits</h3><p>Trade contracts based on the last digit of the market price.</p><button class="open" onclick="openApp('Digits')">Open Digits →</button></div>
+          </article>
+          <article class="card">
+            <div class="visual red">📈</div>
+            <div class="content"><h3>Rise / Fall</h3><p>Predict whether the market will rise or fall.</p><button class="open" onclick="openApp('Rise / Fall')">Open Rise / Fall →</button></div>
+          </article>
+          <article class="card">
+            <div class="visual teal">⬆️</div>
+            <div class="content"><h3>Higher / Lower</h3><p>Trade higher and lower contract types.</p><button class="open" onclick="openApp('Higher / Lower')">Open Higher / Lower →</button></div>
+          </article>
+          <article class="card">
+            <div class="visual purple">🤖</div>
+            <div class="content"><h3>Bot</h3><p>Build and run automated trading strategies.</p><button class="open" onclick="openApp('Bot')">Open Bot →</button></div>
+          </article>
+          <article class="card">
+            <div class="visual blue">📋</div>
+            <div class="content"><h3>Trade History</h3><p>View your trading activity after connecting your Deriv account.</p><button class="open" onclick="openApp('Trade History')">Open Trade History →</button></div>
+          </article>
+        </div>
+      </section>
+
+      <div class="notice">
+        <strong>Demo dashboard:</strong> This version is the front-end layout only. The Deriv account connection, live balance, market data and trading functions still need to be connected to the Deriv API.
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function connectDeriv(){
+      alert("Deriv API connection will be added in the next step.");
+    }
+    function openApp(name){
+      alert(name + " will be connected to this dashboard in the next step.");
+    }
+    function showMessage(name){
+      alert(name + " section selected.");
+    }
+  </script>
+</body>
+</html>
